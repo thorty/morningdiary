@@ -107,7 +107,7 @@ test("the home route resumes an unfinished Morning Check-in and limits the previ
   render(<HomePage />);
 
   expect(
-    await screen.findByRole("link", { name: "Morning Check-in fortsetzen" }),
+    await screen.findByRole("link", { name: "Routine fortsetzen" }),
   ).toHaveAttribute("href", "/check-in");
   expect(screen.getAllByRole("article")).toHaveLength(3);
   expect(screen.getByRole("img", { name: /Stimmungsverlauf/ })).toBeInTheDocument();

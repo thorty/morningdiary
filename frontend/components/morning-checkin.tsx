@@ -20,8 +20,8 @@ const BREATHING_DURATION_SECONDS = 30;
 const BREATHING_CYCLE_SECONDS = 10;
 
 const QUESTION_CARDS = [
-  { kicker: "Ankommen", prompt: "Wie fühlst du dich heute Morgen auf einer Skala von 1 bis 5?" },
-  { kicker: "Dankbarkeit", prompt: "Wofür bist du heute dankbar?" },
+  { kicker: "Ankommen", prompt: "Wie fühlst du dich heute auf einer Skala von 1 bis 5?" },
+  { kicker: "Dankbarkeit", prompt: "Wofür bist du heute dankbar? Nenne mindestens 3 Dinge und warum." },
   { kicker: "Loslassen", prompt: "Was möchtest du heute bewusst loslassen?" },
   { kicker: "Energie", prompt: "Was gibt dir heute Energie?" },
   { kicker: "Ein guter Tag", prompt: "Welche kleine Sache macht diesen Tag gut?" },
@@ -271,10 +271,10 @@ export function MorningCheckin({
               disabled={isStarting}
             >
               {isStarting
-                ? "Check-in startet..."
+                ? "Routine startet..."
                 : shouldResume
-                  ? "Check-in fortsetzen"
-                  : "Check-in starten"}
+                  ? "Routine fortsetzen"
+                  : "Routine starten"}
               
             </button>
             <div className="routine-facts" aria-label="Ablauf der Routine">
@@ -383,7 +383,7 @@ export function MorningCheckin({
                             setQuestionInput(event.target.value)
                           }
                           placeholder="Schreib auf, was gerade da ist."
-                          rows={5}
+                          rows={8}
                           value={questionInput}
                         />
                       </>

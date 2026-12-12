@@ -4,6 +4,14 @@
 - build as kotlin app for playstore
 
 ## features
+- multilingual
+- weitere Tips und Features
+  - 99 mindhacks (prüfen ob erlaubt)
+  - Meditationen - links und inhaltliste
+  - achtsamkeitsübungen
+- Kalendereintrag zum download (Uhrzeit angeben)
 - improve openai summery
 - modify questions to include more mindfulness
 
+## finetuning
+- bessere athemübungsvisualisation

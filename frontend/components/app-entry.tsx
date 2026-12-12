@@ -97,9 +97,9 @@ function LockScreen({
     <main>
       <div className="shell entry-shell">
         <section className="entry-card" aria-labelledby="lock-screen-title">
-          <p className="date-label">Morning Coach</p>
+          <p className="date-label">Diary Coach</p>
           <h1 className="title" id="lock-screen-title">Willkommen zurück, {profile.name}</h1>
-          <p className="lead">Bitte entsperre dein Profil, um deinen Morning Coach zu öffnen.</p>
+          <p className="lead">Bitte entsperre dein Profil, um deinen Diary Coach zu öffnen.</p>
           <form onSubmit={unlock}>
             <label className="entry-label" htmlFor="unlock-pin">PIN</label>
             <input autoFocus className="entry-input" id="unlock-pin" inputMode="numeric" onChange={(event) => setPin(event.target.value)} type="password" value={pin} />
@@ -216,7 +216,7 @@ function Onboarding({ onComplete }: { onComplete: (profile: UserProfile) => void
           <p className="date-label">Schritt {step} von 3</p>
           {step === 1 ? (
             <>
-              <h1 className="title" id="onboarding-title">Willkommen beim Morning Diary.</h1>
+              <h1 className="title" id="onboarding-title">Willkommen beim täglichen Diary.</h1>
               <p className="lead">Ein ruhiger, persönlicher Moment für deinen Start in den Tag. Deine Antworten bleiben in deinem persönlichen Journal.</p>
               <p className="privacy-note">Deine App-Daten werden lokal in diesem Browser-Profil gespeichert und nicht automatisch zwischen Browsern oder Geräten synchronisiert. Für die Coach Summary werden Antworten anonym an OpenAI gesendet. Du kannst diese Funktion jederzeit in den Einstellungen deaktivieren.</p>
               <button className="primary-action entry-action" onClick={showProfileSetup} type="button">Weiter</button>

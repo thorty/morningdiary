@@ -9,8 +9,8 @@ A guided “Morning Gratitude Coach” web app. Instead of an open-ended chat, t
 
 1. **Guided Morning Routine (Check-in)**
    - A fixed routine with six questions:
-     1. **Ankommen:** Wie fühlst du dich heute Morgen auf einer Skala von 1 bis 5?
-     2. **Dankbarkeit:** Wofür bist du heute dankbar?
+     1. **Ankommen:** Wie fühlst du dich heute auf einer Skala von 1 bis 5?
+     2. **Dankbarkeit:** Wofür bist du heute dankbar? -  Nenne mindestens 3 Dinge und warum. 
      3. **Loslassen:** Was möchtest du heute bewusst loslassen?
      4. **Energie:** Was gibt dir heute Energie?
      5. **Ein guter Tag:** Welche kleine Sache macht diesen Tag gut?
