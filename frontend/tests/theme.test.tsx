@@ -81,11 +81,16 @@ test("automatic theme reports local snapshot read failures", async () => {
 });
 
 test("theme picker reports browser-storage write failures", () => {
-  const setItem = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => { throw new Error("quota"); });
-  render(<ThemePicker automaticTheme="orange" />);
+  const setItem = vi.fn(() => { throw new Error("quota"); });
+  vi.stubGlobal("localStorage", { getItem: () => null, setItem });
+  try {
+    render(<ThemePicker automaticTheme="orange" />);
 
-  fireEvent.click(screen.getByRole("button", { name: "Farbstimmung Blau" }));
+    fireEvent.click(screen.getByRole("button", { name: "Farbstimmung Blau" }));
 
-  expect(screen.getByRole("alert")).toHaveTextContent("Die Farbstimmung konnte nicht im Browser-Speicher gespeichert werden.");
-  setItem.mockRestore();
+    expect(setItem).toHaveBeenCalledWith("morning-coach.theme", "blue");
+    expect(screen.getByRole("alert")).toHaveTextContent("Die Farbstimmung konnte nicht im Browser-Speicher gespeichert werden.");
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
