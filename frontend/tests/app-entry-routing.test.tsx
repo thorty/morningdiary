@@ -41,7 +41,7 @@ test("a new user completes onboarding and reaches Home with an active session", 
 
   render(<RootPage profileStore={store} />);
 
-  expect(await screen.findByRole("heading", { name: "Willkommen beim Morning Diary." })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Willkommen beim täglichen Diary." })).toBeInTheDocument();
   expect(screen.getByText(/App-Daten werden lokal/i)).toBeInTheDocument();
   expect(screen.getByText(/anonym an OpenAI gesendet/i)).toBeInTheDocument();
 

@@ -56,7 +56,7 @@ export function HomePage({ apiClient = defaultPersonalJournalApiClient, todayDat
   }, [apiClient, today]);
 
   const dateLabel = today ? new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long" }).format(today) : "";
-  const action = checkin?.next_question_number && checkin.next_question_number > 1 ? "Morning Check-in fortsetzen" : "Check-in starten";
+  const action = checkin?.next_question_number && checkin.next_question_number > 1 ? "Routine fortsetzen" : "Check-in starten";
 
   async function retryCoachSummary(snapshot: MorningCheckinResponse) {
     try {

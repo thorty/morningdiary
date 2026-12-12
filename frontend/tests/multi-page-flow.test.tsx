@@ -164,7 +164,7 @@ test("homepage shows a resume action and newest snapshots from the API", async (
     getOrCreateMorningCheckin: async () => ({ id: "today", browser_date: "2026-08-04", status: "unfinished", answers: [3, "", null, null, null, null], next_question_number: 2, coach_summary: null }),
     listPersonalJournalSnapshots: async () => [{ id: "latest", browser_date: "2026-08-03", status: "completed", answers: [4, "Dankbar", null, null, null, null], next_question_number: null, coach_summary: null }],
   })} todayDateProvider={() => new Date("2026-08-04T12:00:00")} />);
-  expect(await screen.findByRole("link", { name: " Routine fortsetzen" })).toHaveAttribute("href", "/check-in");
+  expect(await screen.findByRole("link", { name: "Routine fortsetzen" })).toHaveAttribute("href", "/check-in");
   expect(screen.getByRole("link", { name: "Personal Journal" })).toHaveAttribute("href", "/journal");
   expect(screen.getByRole("article", { name: "Daily Snapshot vom 2026-08-03" })).toBeInTheDocument();
 });
