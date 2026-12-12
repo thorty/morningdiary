@@ -10,7 +10,8 @@ RUN apt-get update \
 WORKDIR /app
 COPY pyproject.toml ./
 COPY app ./app
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . \
+  && pip uninstall -y pip
 
 RUN addgroup --system app \
   && adduser --system --ingroup app app
