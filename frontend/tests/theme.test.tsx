@@ -81,7 +81,7 @@ test("automatic theme reports local snapshot read failures", async () => {
 });
 
 test("theme picker reports browser-storage write failures", () => {
-  const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("quota"); });
+  const setItem = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => { throw new Error("quota"); });
   render(<ThemePicker automaticTheme="orange" />);
 
   fireEvent.click(screen.getByRole("button", { name: "Farbstimmung Blau" }));
