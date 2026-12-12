@@ -357,6 +357,7 @@ h3 {
 .question-card textarea {
   display: block;
   width: 100%;
+  min-height: 12rem;
   resize: vertical;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);

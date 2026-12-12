@@ -4,8 +4,8 @@ import { ThemeApplier } from "@/components/theme-applier";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Morning Coach", template: "%s | Morning Coach" },
-  description: "Dein privates Personal Journal für den täglichen Morning Check-in.",
+  title: { default: "Diary Coach", template: "%s | Diary Coach" },
+  description: "Dein privates Tagebuch für den täglichen Check-in.",
 };
 
 type RootLayoutProps = Readonly<{ children: React.ReactNode }>;

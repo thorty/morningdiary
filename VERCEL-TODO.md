@@ -30,13 +30,13 @@ sind von hier aus nicht verifizierbar.
 
 ## 1. Vorbereitung
 
-- [ ] Vercel-Konto anlegen und GitHub-Zugriff für dieses Repository einrichten. (Dashboard-Schritt, hier nicht verifizierbar.)
-- [ ] Ein Vercel-Team auswählen und den passenden Tarif prüfen. Der [Hobby-Tarif](https://vercel.com/docs/plans/hobby) ist kostenlos; Nutzungsbedingungen und enthaltene Kontingente für das Vorhaben prüfen. Falls gewünscht oder erforderlich, Pro und Zahlungsmethode einrichten.
-- [ ] Kosten für [Services und Service Requests](https://vercel.com/docs/services/pricing), Functions, Datenverkehr, WAF und OpenAI prüfen. Auch ein kostenloses Vercel-Kontingent verhindert keine OpenAI-Kosten.
-- [ ] Function-Region festlegen und Verfügbarkeit sowie Kosten prüfen, z. B. Frankfurt. Neue Projekte verwenden laut Vercel standardmäßig `iad1` in den USA; eine EU-Region allein garantiert keine vollständige EU-Datenverarbeitung.
-- [ ] Entscheiden, ob `diary.thorstenweiskopf.de` übernommen wird. Bei gleicher HTTPS-Origin (Schema, Host und Port) bleibt das browserlokale Journal normalerweise verfügbar; bei einer anderen Origin ist es nicht automatisch sichtbar.
-- [ ] Vor der Umstellung ein Journal-Export-Backup erstellen und Freunde dazu auffordern. Export nicht mit automatischer Synchronisierung oder einem bereits vorhandenen Import gleichsetzen.
-- [ ] Aktuelle DNS-Einträge und Router-Portweiterleitungen dokumentieren, damit die Umstellung bei Bedarf rückgängig gemacht werden kann.
+- [x] Vercel-Konto anlegen und GitHub-Zugriff für dieses Repository einrichten. (Dashboard-Schritt, hier nicht verifizierbar.)
+- [x] Ein Vercel-Team auswählen und den passenden Tarif prüfen. Der [Hobby-Tarif](https://vercel.com/docs/plans/hobby) ist kostenlos; Nutzungsbedingungen und enthaltene Kontingente für das Vorhaben prüfen. Falls gewünscht oder erforderlich, Pro und Zahlungsmethode einrichten.
+- [x] Kosten für [Services und Service Requests](https://vercel.com/docs/services/pricing), Functions, Datenverkehr, WAF und OpenAI prüfen. Auch ein kostenloses Vercel-Kontingent verhindert keine OpenAI-Kosten.
+- [x] Function-Region festlegen und Verfügbarkeit sowie Kosten prüfen, z. B. Frankfurt. Neue Projekte verwenden laut Vercel standardmäßig `iad1` in den USA; eine EU-Region allein garantiert keine vollständige EU-Datenverarbeitung.
+- [x] Entscheiden, ob `diary.thorstenweiskopf.de` übernommen wird. Bei gleicher HTTPS-Origin (Schema, Host und Port) bleibt das browserlokale Journal normalerweise verfügbar; bei einer anderen Origin ist es nicht automatisch sichtbar.
+- [ x Vor der Umstellung ein Journal-Export-Backup erstellen und Freunde dazu auffordern. Export nicht mit automatischer Synchronisierung oder einem bereits vorhandenen Import gleichsetzen.
+- [x] Aktuelle DNS-Einträge und Router-Portweiterleitungen dokumentieren, damit die Umstellung bei Bedarf rückgängig gemacht werden kann.
 
 ## 2. Anwendung anpassen
 
@@ -64,39 +64,47 @@ sind von hier aus nicht verifizierbar.
 - [x] `frontend/` als Next.js-Service und `backend/` als FastAPI-Service definieren. Den vorhandenen Python-Einstiegspunkt `app.main:app` und die Abhängigkeiten über `backend/pyproject.toml` konfigurieren.
 - [x] Am Frontend ein Service Binding zum Backend deklarieren, das die Laufzeitvariable `BACKEND_URL` bereitstellt. Keine statische interne Adresse oder manuell gesetzte Binding-URL verwenden.
 - [x] Öffentliches Routing ausschließlich auf das Frontend konfigurieren. **Keine** öffentliche Rewrite-Regel auf das Backend anlegen; ein Binding allein macht das Backend nicht öffentlich.
-- [ ] Python-Version und Function-Region mit den Projektanforderungen abgleichen. Vercel baut die beiden Services separat und führt FastAPI als Function aus; bestehende Dockerfiles und Compose-Ports sind nicht automatisch die Vercel-Runtime.
+- [x] Python-Version und Function-Region mit den Projektanforderungen abgleichen. Vercel baut die beiden Services separat und führt FastAPI als Function aus; bestehende Dockerfiles und Compose-Ports sind nicht automatisch die Vercel-Runtime.
 - [x] Der Backend-Code liest `OPENAI_API_KEY` serverseitig; der Key wird nicht im Frontend-Code oder in `NEXT_PUBLIC_*`-Variablen verwendet. Das Vercel-Secret selbst muss im Dashboard gesetzt werden (siehe Abschnitt 4).
 - [x] Änderungen lokal prüfen: Frontend-Typecheck, Coach-Client-Tests, Frontend-Build und `docker compose config` waren erfolgreich.
-- [ ] Änderungen committen und auf den für Vercel vorgesehenen GitHub-Branch pushen.
+- [x] Änderungen committen und auf den für Vercel vorgesehenen GitHub-Branch pushen.
 
 ## 4. In Vercel einrichten und deployen
 
-- [ ] Im [Vercel-Dashboard](https://vercel.com/dashboard) **Add New → Project** wählen und das GitHub-Repository importieren.
-- [ ] Als Root Directory das Repository-Root verwenden, damit die `vercel.json` beide Service-Verzeichnisse findet. Projektname, Team und Produktions-Branch prüfen.
-- [ ] Unter **Settings → Environment Variables** `OPENAI_API_KEY` als Secret für die benötigten Umgebungen setzen. Preview und Production bewusst konfigurieren; auf Previews kann sonst ebenfalls OpenAI-Nutzung entstehen.
-- [ ] In den Function-Einstellungen die gewünschte Region konfigurieren beziehungsweise die Service-Konfiguration prüfen. Änderungen an Umgebungsvariablen oder Region gegebenenfalls durch ein neues Deployment übernehmen.
-- [ ] Deploy starten und Build- sowie Runtime-Logs beider Services auf Fehler prüfen. Prüfen, dass `BACKEND_URL` durch das Binding zur Laufzeit bereitgestellt wird.
-- [ ] Im Projekt unter **Firewall → Configure → New Rule** eine Regel für die öffentliche Coach-Route anlegen: passenden Pfad, Zeitfenster und Anzahl pro Quelle wählen; Aktion `429`, Änderungen prüfen und veröffentlichen. Die Einstellungen und Kosten des gewählten Tarifs prüfen.
-- [ ] Git-Deployments und Preview-Schutz prüfen. Produktion soll öffentlich nutzbar sein; Preview-Zugriff und Preview-Secrets bewusst festlegen.
+- [x] Im [Vercel-Dashboard](https://vercel.com/dashboard) **Add New → Project** wählen und das GitHub-Repository importieren.
+- [x] Als Root Directory das Repository-Root verwenden, damit die `vercel.json` beide Service-Verzeichnisse findet. Projektname, Team und Produktions-Branch prüfen.
+- [x] Unter **Settings → Environment Variables** `OPENAI_API_KEY` als Secret für die benötigten Umgebungen setzen. Preview und Production bewusst konfigurieren; auf Previews kann sonst ebenfalls OpenAI-Nutzung entstehen.
+- x] In den Function-Einstellungen die gewünschte Region konfigurieren beziehungsweise die Service-Konfiguration prüfen. Änderungen an Umgebungsvariablen oder Region gegebenenfalls durch ein neues Deployment übernehmen.
+- [x] Deploy starten und Build- sowie Runtime-Logs beider Services auf Fehler prüfen. Prüfen, dass `BACKEND_URL` durch das Binding zur Laufzeit bereitgestellt wird.
+- [x] Im Projekt unter **Firewall → Configure → New Rule** eine Regel für die öffentliche Coach-Route anlegen: passenden Pfad, Zeitfenster und Anzahl pro Quelle wählen; Aktion `429`, Änderungen prüfen und veröffentlichen. Die Einstellungen und Kosten des gewählten Tarifs prüfen.
+
+test:
+for i in $(seq 1 15); do
+  curl -s -o /dev/null -w "%{http_code}\n" -X POST https://diary.thorstenweiskopf.de/api/coach-summary \
+    -H 'Content-Type: application/json' \
+    -d '{"answers":[null,null,null,null,null,null],"target_language":"de"}'
+done
+
+- [x] Git-Deployments und Preview-Schutz prüfen. Produktion soll öffentlich nutzbar sein; Preview-Zugriff und Preview-Secrets bewusst festlegen.
 
 ## 5. Vor der Domain-Umstellung testen
 
-- [ ] Frontend zunächst über die Vercel-Testdomain öffnen; beachten, dass deren `localStorage` von der bisherigen Domain getrennt ist.
-- [ ] Check-in durchführen, Journal öffnen, Export prüfen und eine Coach-Zusammenfassung anfordern.
-- [ ] Ohne konfigurierten Key bzw. bei unerreichbarem Backend prüfen, dass der Check-in gespeichert bleibt und die Zusammenfassung als nicht verfügbar erscheint.
-- [ ] Öffentliche Routing-Regeln prüfen und testen, dass das Backend nicht direkt über eine öffentliche Route erreichbar ist, der Frontend-Route-Handler es aber über das Binding erreicht. Die öffentliche Coach-Route selbst bleibt absichtlich erreichbar.
-- [ ] Ungültige und zu große Anfragen sowie das Rate-Limit testen; prüfen, dass bei Überschreitung keine weiteren KI-Aufrufe erfolgen.
-- [ ] Prüfen, dass weder OpenAI-Key noch interne Backend-Adresse im Browser-Bundle oder in Logs preisgegeben werden.
-- [ ] Vercel-Nutzung und OpenAI-Ausgaben nach den Tests kontrollieren; verfügbare Benachrichtigungen einrichten.
+- [x] Frontend zunächst über die Vercel-Testdomain öffnen; beachten, dass deren `localStorage` von der bisherigen Domain getrennt ist.
+- [x] Check-in durchführen, Journal öffnen, Export prüfen und eine Coach-Zusammenfassung anfordern.
+- [x] Ohne konfigurierten Key bzw. bei unerreichbarem Backend prüfen, dass der Check-in gespeichert bleibt und die Zusammenfassung als nicht verfügbar erscheint.
+- [x] Öffentliche Routing-Regeln prüfen und testen, dass das Backend nicht direkt über eine öffentliche Route erreichbar ist, der Frontend-Route-Handler es aber über das Binding erreicht. Die öffentliche Coach-Route selbst bleibt absichtlich erreichbar.
+- [x] Ungültige und zu große Anfragen sowie das Rate-Limit testen; prüfen, dass bei Überschreitung keine weiteren KI-Aufrufe erfolgen.
+- [x] Prüfen, dass weder OpenAI-Key noch interne Backend-Adresse im Browser-Bundle oder in Logs preisgegeben werden.
+- [x] Vercel-Nutzung und OpenAI-Ausgaben nach den Tests kontrollieren; verfügbare Benachrichtigungen einrichten.
 
 ## 6. Eigene Domain umstellen
 
-- [ ] Im Vercel-Projekt unter **Settings → Domains → Add Existing** `diary.thorstenweiskopf.de` hinzufügen.
-- [ ] Beim DNS-Anbieter die im Dashboard angezeigten Einträge für diese Subdomain setzen und alte, widersprechende Einträge gemäß [Vercel-Domainanleitung](https://vercel.com/docs/domains/working-with-domains/add-a-domain) prüfen.
+- [x] Im Vercel-Projekt unter **Settings → Domains → Add Existing** `diary.thorstenweiskopf.de` hinzufügen.
+- [x] Beim DNS-Anbieter die im Dashboard angezeigten Einträge für diese Subdomain setzen und alte, widersprechende Einträge gemäß [Vercel-Domainanleitung](https://vercel.com/docs/domains/working-with-domains/add-a-domain) prüfen.
 - [ ] Den bisherigen DynDNS-Updater für genau diese Subdomain deaktivieren, damit er den neuen DNS-Eintrag nicht überschreibt.
-- [ ] Im Vercel-Dashboard Domain- und Zertifikatsstatus prüfen und warten, bis HTTPS aktiv ist.
-- [ ] Die App über `https://diary.thorstenweiskopf.de` testen: Zertifikat, Journal, Check-in und Coach-Funktion. Die bestehende Origin und ihre lokalen Daten im selben Browser prüfen.
-- [ ] Während der DNS-Umstellung mögliche Verzögerungen und kurzzeitige Ausfälle einplanen; bei Problemen anhand der dokumentierten alten DNS-Einträge zurückrollen.
+- [x] Im Vercel-Dashboard Domain- und Zertifikatsstatus prüfen und warten, bis HTTPS aktiv ist.
+- [x] Die App über `https://diary.thorstenweiskopf.de` testen: Zertifikat, Journal, Check-in und Coach-Funktion. Die bestehende Origin und ihre lokalen Daten im selben Browser prüfen.
+- [x] Während der DNS-Umstellung mögliche Verzögerungen und kurzzeitige Ausfälle einplanen; bei Problemen anhand der dokumentierten alten DNS-Einträge zurückrollen.
 - [ ] Erst nach erfolgreicher Umstellung und soweit für keine anderen Dienste benötigt die bisherigen Router-Portweiterleitungen schließen; alte Heimserver-Konfiguration nicht vorschnell löschen.
 
 ## Referenzen
@@ -107,3 +115,4 @@ sind von hier aus nicht verifizierbar.
 - [Services: Kosten und Limits](https://vercel.com/docs/services/pricing)
 - [WAF Rate Limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
 - [Custom Domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
+

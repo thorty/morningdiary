@@ -51,7 +51,7 @@ function makeMockClient(
   };
 }
 
-test("direct Morning Check-in route resumes the unfinished check-in", async () => {
+test("direct Routine route resumes the unfinished check-in", async () => {
   const getOrCreateMorningCheckin = vi
     .fn<PersonalJournalApiClient["getOrCreateMorningCheckin"]>()
     .mockResolvedValue({
@@ -122,7 +122,9 @@ test("question cards show progress and preserve saved answers while navigating b
   expect(screen.getByRole("heading", { name: "Frage 2 von 6", level: 3 })).toBeInTheDocument();
   expect(progress.children[0]).toHaveClass("completed");
   expect(progress.children[1]).toHaveClass("current");
-  expect(screen.getByLabelText("Freitext-Antwort")).toHaveValue("Schon notiert");
+  const freeTextAnswer = screen.getByLabelText("Freitext-Antwort");
+  expect(freeTextAnswer).toHaveValue("Schon notiert");
+  expect(freeTextAnswer).toHaveAttribute("rows", "8");
   fireEvent.click(screen.getByRole("button", { name: "Antwort speichern und weiter" }));
 
   await waitFor(() => {
@@ -162,7 +164,7 @@ test("homepage shows a resume action and newest snapshots from the API", async (
     getOrCreateMorningCheckin: async () => ({ id: "today", browser_date: "2026-08-04", status: "unfinished", answers: [3, "", null, null, null, null], next_question_number: 2, coach_summary: null }),
     listPersonalJournalSnapshots: async () => [{ id: "latest", browser_date: "2026-08-03", status: "completed", answers: [4, "Dankbar", null, null, null, null], next_question_number: null, coach_summary: null }],
   })} todayDateProvider={() => new Date("2026-08-04T12:00:00")} />);
-  expect(await screen.findByRole("link", { name: "Morning Check-in fortsetzen" })).toHaveAttribute("href", "/check-in");
+  expect(await screen.findByRole("link", { name: " Routine fortsetzen" })).toHaveAttribute("href", "/check-in");
   expect(screen.getByRole("link", { name: "Personal Journal" })).toHaveAttribute("href", "/journal");
   expect(screen.getByRole("article", { name: "Daily Snapshot vom 2026-08-03" })).toBeInTheDocument();
 });
@@ -252,16 +254,16 @@ test("unknown Daily Snapshot IDs show an understandable not-found state", async 
   expect(screen.getAllByRole("link", { name: "Zum Personal Journal" })[0]).toHaveAttribute("href", "/journal");
 });
 
-test("direct Morning Check-in route renders a completed Daily Snapshot as immutable", async () => {
+test("direct Routine route renders a completed Daily Snapshot as immutable", async () => {
   render(<MorningCheckinPage apiClient={makeMockClient({
     getOrCreateMorningCheckin: async () => ({ id: "checkin-1", browser_date: "2026-08-04", status: "completed", answers: [4, "Dankbar", null, null, null, null], next_question_number: null, coach_summary: "Ein guter Tag." }),
   })} />);
   expect(await screen.findByText("Dein Daily Snapshot ist abgeschlossen und bleibt unveränderlich.")).toBeInTheDocument();
   expect(screen.getByText("Ein guter Tag.")).toBeInTheDocument();
-  expect(screen.queryByRole("button", { name: "Morning Check-in neu starten" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Routine neu starten" })).not.toBeInTheDocument();
 });
 
-test("direct Morning Check-in route completes the current check-in", async () => {
+test("direct Routine route completes the current check-in", async () => {
   const completeMorningCheckin = vi.fn<PersonalJournalApiClient["completeMorningCheckin"]>().mockResolvedValue({ id: "checkin-1", browser_date: "2026-08-04", status: "completed", answers: [null, null, null, null, null, null], next_question_number: null, coach_summary: null });
   render(<MorningCheckinPage apiClient={makeMockClient({
     getOrCreateMorningCheckin: async () => ({ id: "checkin-1", browser_date: "2026-08-04", status: "unfinished", answers: [null, null, null, null, null, null], next_question_number: 6, coach_summary: null }),
