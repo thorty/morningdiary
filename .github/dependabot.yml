@@ -1,26 +1,41 @@
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: weekly
+
 updates:
   - package-ecosystem: uv
     directory: /backend
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     schedule:
       interval: weekly
 
   - package-ecosystem: npm
     directory: /frontend
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
     directory: /backend
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
     directory: /frontend
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     schedule:
       interval: weekly
 
   - package-ecosystem: github-actions
     directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     schedule:
       interval: weekly

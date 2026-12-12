@@ -47,6 +47,10 @@ Dependency audit exceptions are kept in [`.github/audit-exceptions.json`](../../
 
 The required checks for `main` are `backend`, `frontend`, `secrets`, and `docker`. Branch protection requires pull requests and passing checks before merge; auto-merge is disabled. CodeQL findings are uploaded separately and do not currently block merges.
 
+## Dependabot updates
+
+[Dependabot](../../.github/dependabot.yml) groups weekly version updates for backend uv dependencies, frontend npm dependencies, both Dockerfiles, and GitHub Actions into one multi-ecosystem pull request. Security updates remain separate and are not held for the weekly schedule. Additional Dependabot pull requests can still occur; one open branch or pull request is not guaranteed. Review existing pull requests individually, and review and merge new updates manually after the applicable checks pass. If a grouped update is difficult to troubleshoot, the group can be split in the configuration.
+
 ## Where to look when a check fails
 
 | Check | Configuration or implementation |
