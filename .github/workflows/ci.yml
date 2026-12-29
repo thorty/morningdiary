@@ -80,6 +80,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install lint dependencies
+        run: npm ci --prefix lint
+
       - name: Lint
         run: npm run lint
 

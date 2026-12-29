@@ -1,0 +1,10 @@
+{
+  "name": "lint",
+  "version": "1.0.0",
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "typescript": "6.0.3"
+  },
+  "private": true
+}
