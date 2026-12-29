@@ -16,10 +16,11 @@ Browser-local storage is device- and browser-profile-specific. It is not synchro
 - Run tests: `npm run test`
 - Run tests with v8 coverage: `npm run test:coverage`
 
-Coverage is reported without a minimum threshold.
+Coverage must meet the thresholds configured in `vitest.config.ts`.
 
 The lint toolchain uses its own supported TypeScript version; application
-typechecking uses the frontend's TypeScript version.
+typechecking uses the frontend's TypeScript version. The newer
+`react-hooks/set-state-in-effect` rule reports existing patterns as warnings.
 
 The browser calls the same-origin Next.js route at `/api/coach-summary`. The
 route forwards the request server-side to FastAPI. For Docker Compose, the

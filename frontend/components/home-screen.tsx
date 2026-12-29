@@ -135,7 +135,7 @@ export function HomeScreen({
         <header className="hero">
           <p className="date-label">{formattedDate}</p>
           <h1 className="title">
-            {greetingFor(today)}.<span>Nimm dir fünf Minuten.</span>
+            {greetingFor(today)}.{" "}<span>Nimm dir fünf Minuten.</span>
           </h1>
         </header>
         <MorningCheckin

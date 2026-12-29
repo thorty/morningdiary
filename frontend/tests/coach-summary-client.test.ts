@@ -61,3 +61,20 @@ test("does not serialize runtime fields outside the Coach Summary contract", asy
     target_language: "de",
   });
 });
+
+test.each([
+  ['{"detail":"Rate limited"}', "Rate limited"],
+  ['{"detail":[{"msg":"Invalid answer"}]}', "Invalid answer"],
+  ['{"detail":[{"msg":""}]}', "API request failed with status 400"],
+  ['{"detail":[{}]}', "API request failed with status 400"],
+  ['{"detail":[]}', "API request failed with status 400"],
+  ["not json", "API request failed with status 400"],
+])("reports an API error from %s", async (body, message) => {
+  const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response(body, { status: 400 }));
+  const client = createHttpCoachSummaryApiClient({ fetchImpl });
+
+  await expect(client.createCoachSummary({
+    answers: [null, null, null, null, null, null],
+    target_language: "de",
+  })).rejects.toThrow(message);
+});
