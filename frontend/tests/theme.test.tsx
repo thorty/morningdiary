@@ -15,6 +15,13 @@ test("automatic theme follows the newest Daily Snapshot with a mood", () => {
   ])).toBe("purple");
 });
 
+test.each([[1, "blue"], [3, "green"], [5, "orange"]] as const)(
+  "automatic theme for mood %i is %s",
+  (mood, theme) => {
+    expect(resolveAutomaticTheme([{ browser_date: "2026-08-04", answers: [mood] }])).toBe(theme);
+  },
+);
+
 test("theme picker persists a selected color across mounts", () => {
   const { unmount } = render(<ThemePicker automaticTheme="orange" />);
 

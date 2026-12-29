@@ -155,6 +155,56 @@ test("does not crash on malformed storage at module boundaries", () => {
   );
 });
 
+test.each([
+  ["id", null],
+  ["browser_date", 1],
+  ["status", "unknown"],
+  ["answers", "invalid"],
+  ["answers", []],
+  ["answers", [1.5, null, null, null, null, null]],
+  ["answers", [0, null, null, null, null, null]],
+  ["answers", [6, null, null, null, null, null]],
+  ["answers", [null, 1, null, null, null, null]],
+  ["next_question_number", "1"],
+  ["next_question_number", 1.5],
+  ["next_question_number", 0],
+  ["next_question_number", 7],
+  ["coach_summary", 1],
+  ["coach_summary_status", "invalid"],
+  ["coach_summary_retry_available", "yes"],
+])("rejects a stored check-in with invalid %s: %j", (field, value) => {
+  const storage = new MemoryStorage();
+  storage.setItem(browserLocalJournalStorageKey, JSON.stringify({
+    version: 1,
+    unfinished_checkins: [{
+      id: "one",
+      browser_date: "2026-08-04",
+      status: "unfinished",
+      answers: [null, null, null, null, null, null],
+      next_question_number: 1,
+      coach_summary: null,
+      [field]: value,
+    }],
+    snapshots: [],
+  }));
+  const store = createBrowserLocalPersonalJournalStore(storage);
+
+  expect(() => store.listPersonalJournalSnapshots()).toThrow(PersonalJournalStoreError);
+});
+
+test.each([
+  null,
+  { version: 2, unfinished_checkins: [], snapshots: [] },
+  { version: 1, unfinished_checkins: null, snapshots: [] },
+  { version: 1, unfinished_checkins: [], snapshots: null },
+])("rejects an invalid journal document: %j", (document) => {
+  const storage = new MemoryStorage();
+  storage.setItem(browserLocalJournalStorageKey, JSON.stringify(document));
+
+  expect(() => createBrowserLocalPersonalJournalStore(storage).listPersonalJournalSnapshots())
+    .toThrow(PersonalJournalStoreError);
+});
+
 test("defaults Coach Summary fields when reading an older local snapshot", () => {
   const storage = new MemoryStorage();
   const store = createBrowserLocalPersonalJournalStore(storage, () => "new-id");

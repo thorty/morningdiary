@@ -357,6 +357,7 @@ export function MorningCheckin({
                             ([rating, label]) => (
                               <label className="mood-option" key={rating}>
                                 <input
+                                  aria-label={`${rating} ${label}`}
                                   checked={questionInput === rating}
                                   name="mood-rating"
                                   onChange={() => setQuestionInput(rating)}
