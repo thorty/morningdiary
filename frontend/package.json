@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "node lint/node_modules/eslint/bin/eslint.js --config lint/eslint.config.mjs .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -26,8 +26,6 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.3",
     "jsdom": "31.3.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

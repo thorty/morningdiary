@@ -9,6 +9,7 @@ Browser-local storage is device- and browser-profile-specific. It is not synchro
 ## Local commands
 
 - Install dependencies: `npm install`
+- Install lint dependencies: `npm ci --prefix lint`
 - Start app: `BACKEND_BASE_URL=http://localhost:8000 npm run dev` (with the backend already running on port `8000`)
 - Run lint: `npm run lint`
 - Run typecheck: `npm run typecheck`
@@ -16,6 +17,9 @@ Browser-local storage is device- and browser-profile-specific. It is not synchro
 - Run tests with v8 coverage: `npm run test:coverage`
 
 Coverage is reported without a minimum threshold.
+
+The lint toolchain uses its own supported TypeScript version; application
+typechecking uses the frontend's TypeScript version.
 
 The browser calls the same-origin Next.js route at `/api/coach-summary`. The
 route forwards the request server-side to FastAPI. For Docker Compose, the
